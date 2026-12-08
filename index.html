@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEMAZING Photobooth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a class="logo" href="#" id="navHome">photobooth</a>
+    <div class="nav-links">
+      <a href="#" class="active" id="navHomeLink">home</a>
+      <a href="#" id="navAbout">about</a>
+      <a href="#" id="navPrivacy">privacy policy</a>
+      <a href="#" id="navContact">contact</a>
+    </div>
+    <div class="nav-heart">♡</div>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <section class="screen active" id="homeScreen">
+      <div class="hero">
+        <div class="hero-badge">
+          <div class="badge-icon">✹</div>
+          <div>
+            <strong>YOUR LITTLE PHOTO WORLD</strong>
+            <p>Make memories, one pose at a time</p>
+          </div>
+        </div>
+
+        <div class="decor star-one">✦</div>
+        <div class="decor star-two">✧</div>
+        <div class="decor heart-one">♡</div>
+        <div class="decor flower">✿</div>
+
+        <div class="memory-label memory-left">MEMORY NO. 01</div>
+        <div class="memory-label memory-right">MEMORY NO. 02</div>
+
+        <div class="hero-content">
+          <p class="pixel-label">WELCOME TO</p>
+          <p class="pixel-label small-label">the</p>
+          <h1>photobooth</h1>
+          <div class="pink-line"></div>
+
+          <p class="hero-description">
+            Capture the moment,<br>
+            cherish the magic,<br>
+            relive the love.
+          </p>
+
+          <button class="primary-button" id="startButton">
+            LET'S TAKE PHOTOS
+            <span class="button-arrow">↗</span>
+          </button>
+
+          <p class="hero-note">6 SHOTS OR LESS · ALL YOUR FAVORITES</p>
+        </div>
+
+        <div class="hero-footer">
+          STEMAZING <span></span> PINK INNOVATORS
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYOUT -->
+    <section class="screen" id="layoutScreen">
+      <div class="workspace">
+        <div class="step-heading">
+          <button class="back-button" data-back="homeScreen">← back</button>
+          <p class="pixel-label">STEP 01</p>
+          <h2>Choose your strip</h2>
+          <p class="muted">How many memories do you want in your frame?</p>
+        </div>
+
+        <div class="layout-options">
+          <button class="layout-card" data-layout="3">
+            <div class="mini-strip">
+              <span></span><span></span><span></span>
+            </div>
+            <h3>3-photo strip</h3>
+            <p>Three favorite moments</p>
+          </button>
+
+          <button class="layout-card" data-layout="4">
+            <div class="mini-strip four-strip">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <h3>4-photo strip</h3>
+            <p>Four little memories</p>
+          </button>
+        </div>
+
+        <p class="small-note">Take up to 6 shots and choose your favorites.</p>
+      </div>
+    </section>
+
+    <!-- CAMERA -->
+    <section class="screen" id="cameraScreen">
+      <div class="workspace">
+        <div class="step-heading">
+          <button class="back-button" data-back="layoutScreen">← back</button>
+          <p class="pixel-label">STEP 02</p>
+          <h2>Strike a pose!</h2>
+          <p class="muted">The camera automatically takes 6 shots.</p>
+        </div>
+
+        <div class="camera-layout">
+          <div class="camera-box">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <div class="camera-countdown" id="countdown"></div>
+            <div class="camera-overlay">STEMAZING PHOTO CLUB</div>
+          </div>
+
+          <div class="camera-side">
+            <div class="shot-counter">
+              <span class="pixel-label">YOUR SHOTS</span>
+              <strong><span id="shotCount">0</span><small> / 6</small></strong>
+            </div>
+
+            <div class="shot-thumbnails" id="shotThumbnails"></div>
+
+            <button class="primary-button full-button" id="captureButton">
+              START PHOTO SESSION
+            </button>
+
+            <button class="secondary-button full-button" id="finishShotsButton" disabled>
+              STOP & CHOOSE PHOTOS
+            </button>
+
+            <p class="small-note">5-second countdown before every photo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section class="screen" id="favoritesScreen">
+      <div class="workspace">
+        <div class="step-heading">
+          <button class="back-button" data-back="cameraScreen">← back</button>
+          <p class="pixel-label">STEP 03</p>
+          <h2>Pick your favorites</h2>
+          <p class="muted" id="favoritesInstruction"></p>
+        </div>
+
+        <div class="photo-selection" id="photoSelection"></div>
+
+        <div class="center-actions">
+          <button class="primary-button" id="continueToFramesButton" disabled>
+            CHOOSE A FRAME
+            <span class="button-arrow">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRAMES -->
+    <section class="screen" id="frameScreen">
+      <div class="workspace">
+        <div class="step-heading">
+          <button class="back-button" data-back="favoritesScreen">← back</button>
+          <p class="pixel-label">STEP 04</p>
+          <h2>Pick your frame</h2>
+          <p class="muted">Choose a design for your photo strip.</p>
+        </div>
+
+        <div class="frame-options" id="frameOptions"></div>
+
+        <div class="center-actions">
+          <button class="primary-button" id="makeStripButton">
+            MAKE MY STRIP
+            <span class="button-arrow">♡</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREVIEW -->
+    <section class="screen" id="previewScreen">
+      <div class="workspace">
+        <div class="step-heading">
+          <p class="pixel-label">YOUR LITTLE MEMORY</p>
+          <h2>Made with love</h2>
+          <p class="muted">Your photobooth strip is ready!</p>
+        </div>
+
+        <div class="final-preview">
+          <canvas id="finalCanvas"></canvas>
+        </div>
+
+        <div class="center-actions">
+          <button class="primary-button" id="downloadButton">
+            DOWNLOAD STRIP <span class="button-arrow">↓</span>
+          </button>
+          <button class="secondary-button" id="retakeButton">
+            START AGAIN
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO MODAL -->
+    <div class="modal" id="infoModal">
+      <div class="modal-card">
+        <button class="modal-close" id="closeModal">×</button>
+        <p class="pixel-label">STEMAZING PHOTO CLUB</p>
+        <h2 id="modalTitle">About</h2>
+        <p id="modalText"></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
